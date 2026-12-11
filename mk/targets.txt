@@ -1,3 +1,4 @@
+_sim_duty50_ratio5              : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - build only (elaboration, no check), leading _ keeps it out of the CI and of nonreg_sim (scenarios of TESTS_LIST)
 default                         : Default Target
 lint_ghdl                       : Lint with GHDL (-Wall analysis and elaboration of clock_divider_wrapper)
 lint_ghdl_synth_default         : Synthesis check of clock_divider_wrapper, default generics
@@ -11,7 +12,6 @@ sim_duty50_ratio24              : Simulation of clock_divider (UVVM), 50% duty c
 sim_duty50_ratio25              : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 25 - every scenario
 sim_duty50_ratio3               : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 3 - every scenario
 sim_duty50_ratio4               : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 4 - every scenario
-sim_duty50_ratio5               : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - build only (scenarios of TESTS_LIST)
 sim_duty50_ratio5_bypass        : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - period and high time of the instance with BYPASS_CBUFG = true
 sim_duty50_ratio5_cke_half      : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - cke_i = 1 one cycle out of 2 (changes on the falling then the rising edges), period 2*RATIO
 sim_duty50_ratio5_cke_stop      : Simulation of clock_divider (UVVM), 50% duty cycle, RATIO 5 - cke_i = 0 at 4 phases freezes clk_div_o, then period and high time
