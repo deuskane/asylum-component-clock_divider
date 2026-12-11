@@ -253,7 +253,7 @@ The testbench was validated with 20 RTL mutants (counter reset and reload values
 | Target | Toplevel | Description |
 |--------|----------|-------------|
 | `default` | `clock_divider` | HDL fileset only (not a simulation) |
-| `sim_duty50_ratio5` | `tb_clock_divider` | Reference configuration (50 %, `RATIO` 5: odd ratio, rising- and falling-edge registers): build and elaboration only (`TESTS_LIST` empty), base of the other `sim_*` targets |
+| `_sim_duty50_ratio5` | `tb_clock_divider` | Reference configuration (50 %, `RATIO` 5: odd ratio, rising- and falling-edge registers): build and elaboration only (`TESTS_LIST` empty, no check), base of the other `sim_*` targets |
 | `sim_duty50_ratio5_<name>` | `tb_clock_divider` | One target per scenario of the reference configuration: `sim_duty50_ratio5_reset`, `_period`, `_cke_stop`, `_cke_half`, `_reset_running`, `_bypass` (56 checks in all) |
 | `sim_pulse_ratio<N>`, `sim_duty50_ratio<N>` | `tb_clock_divider` | Every other configuration, `N` in 1, 2, 3, 4, 5, 6, 7, 8, 24, 25 (pulse) and 1, 2, 3, 4, 6, 7, 8, 24, 25 (50 %): every scenario (56 checks, 23 for `RATIO = 1`) |
 | `lint_ghdl` | `asylum.clock_divider_wrapper` | GHDL `-Wall` analysis and elaboration of [syn/clock_divider_wrapper.vhd](syn/clock_divider_wrapper.vhd) |
@@ -262,7 +262,7 @@ The testbench was validated with 20 RTL mutants (counter reset and reload values
 
 The reference configuration of the testbench has a build-only base target and one target per scenario: one CI job per scenario, a failure is isolated. Every other configuration has one target that runs its whole list: the `TEST <i>/<N>` header names a failing scenario. FuseSoC replaces the `parameters` list of an inherited target, so each target repeats the generics of its configuration.
 
-In the IP directory, `make help` lists the variables, rules and targets, `make <target>` runs one target (log in `log/`), `make nonreg_sim`, `make nonreg_lint` and `make nonreg_syn` run every target of a type. Every `sim_*`, `lint_*` and `syn_*` target is a job of the [GitHub CI](https://github.com/deuskane/asylum-component-clock_divider/actions/workflows/ci.yml), run in the [asylum-env](https://github.com/deuskane/asylum-ci) image (GHDL, FuseSoC, UVVM, Yosys). The `sim`, `lint` and `syn` badges count the passed and failed targets of the last run on `main`.
+In the IP directory, `make help` lists the variables, rules and targets, `make <target>` runs one target (log in `log/`), `make nonreg_sim`, `make nonreg_lint` and `make nonreg_syn` run every target of a type. Every `sim_*`, `lint_*` and `syn_*` target is a job of the [GitHub CI](https://github.com/deuskane/asylum-component-clock_divider/actions/workflows/ci.yml), run in the [asylum-env](https://github.com/deuskane/asylum-ci) image (GHDL, FuseSoC, UVVM, Yosys). The `sim`, `lint` and `syn` badges count the passed and failed targets of the last run on `main`. Build-only targets start with `_`: they are not in the CI nor in `make nonreg_sim`, run them with `make _sim_<name>`.
 
 ## Dependencies and Related IPs
 
